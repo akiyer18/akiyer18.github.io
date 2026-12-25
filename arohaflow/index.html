@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArohaFlow by Akshaye Iyer</title>
+<meta name="description" content="A personal planning app with its own agent service. See the demo, the architecture and how I built it with AI coding tools.">
+<meta property="og:title" content="ArohaFlow: a planner that survives bad days">
+<meta property="og:description" content="Demo, architecture and how I built it with AI coding tools.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://akiyer18.github.io/arohaflow/">
+<meta property="og:image" content="https://akiyer18.github.io/arohaflow/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://akiyer18.github.io/arohaflow/">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f4f1;--card:#fefcf9;--ink:#211b18;--muted:#625a55;--rule:#ddd6d1;--coral:#ec8b7b;--deep:#b23a2c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+.t{max-width:680px}
+a{color:var(--deep);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+nav{display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:15px}
+header{padding:52px 0 36px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.06;letter-spacing:-.035em;margin:0 0 18px;max-width:14ch;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.025em;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 16px}
+.lead{font-size:20px;color:var(--muted);max-width:620px}
+.b{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.b a{padding:12px 20px;border-radius:8px;border:1px solid var(--ink);text-decoration:none;font-weight:600;color:var(--ink)}
+.b a:first-child{background:var(--ink);color:var(--card)}
+video,img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule);background:var(--card)}
+section{padding:60px 0;border-top:1px solid var(--rule)}
+.duo{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center;margin-top:36px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:16px;margin-top:20px}
+th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600}thead th{color:var(--muted);font-weight:500;font-size:14px}
+.dia{margin-top:28px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.dia svg{display:block;min-width:820px;width:100%;height:auto}
+ol,ul{padding-left:20px;margin:0}li{margin-bottom:12px}
+footer{padding:48px 0 72px;border-top:1px solid var(--rule)}
+@media(max-width:760px){.duo{grid-template-columns:1fr;gap:20px}header{padding-top:28px}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><a href="/">Akshaye Iyer</a><a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform">Code on GitHub</a></nav>
+<header>
+<h1>A planner that survives bad days</h1>
+<p class="lead">ArohaFlow puts my day plan, habits, goals, money and meals in one place. Its own agent service prepares each day around my calendar and email.</p>
+<div class="b"><a href="#demo">Watch the demo</a><a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform">Read the code</a><a href="#how">How I built it with AI</a></div>
+</header>
+<div id="demo"><video controls preload="metadata" playsinline poster="today.jpg" aria-label="Demo of ArohaFlow"><source src="demo.mp4" type="video/mp4"></video></div>
+</div>
+
+<div class="w">
+<section style="border-top:0">
+<div class="t"><h2>The problem</h2>
+<p>I was keeping my routine across separate apps, and every one of them punished a missed day. One bad day wiped out a streak that had taken weeks to build, and that made it harder to start again.</p>
+<p>I wanted one place that plans the day realistically and treats a missed day as one missed day.</p></div>
+
+<div class="duo"><div><h3>Habits without streaks</h3><p>Each habit shows how many of its scheduled days I kept in the last 14. A miss lowers the number by one and never resets it. On a hard day I can do a smaller version of the habit, and I can pause for travel or exams.</p><a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/docs/adr/0010-habits-without-streaks.md">Read the decision</a></div><img src="habits.jpg" width="1440" height="900" loading="lazy" alt="Habits screen showing days kept out of the last 14 for gym, meditation and reading"></div>
+
+<div class="duo"><div><h3>Tomorrow is planned tonight</h3><p>In the evening the agent proposes tomorrow's plan around my calendar. Nothing is final until I lock it. Tasks I choose are then published to a separate Google calendar.</p><a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/docs/adr/0005-day-plan-lock-and-calendar-publish.md">Read the decision</a></div><img src="today.jpg" width="1440" height="900" loading="lazy" alt="Today screen with a day plan, a timeline, habits and an email digest"></div>
+<p style="margin-top:20px;color:var(--muted);font-size:15px">Screens show sample data.</p>
+</section>
+
+<section id="architecture">
+<div class="t"><h2>Architecture</h2>
+<p>The web app, the scheduler and AI assistants all use the same agent service, so each rule is written once. Outside services sit behind small interfaces that can be swapped for fakes in tests.</p></div>
+<div class="dia scroll">
+<svg viewBox="0 0 960 500" role="img" aria-labelledby="dt dd" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#211b18">
+<title id="dt">ArohaFlow architecture</title><desc id="dd">The React web app, a scheduler and AI assistants call one agent service. The service reaches Supabase, Google and a language model. The web app also reads and writes Supabase directly under row level security.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#625a55"/></marker></defs>
+<g fill="none" stroke="#625a55" stroke-width="1.5">
+<path d="M150 96V172" marker-end="url(#a)"/><path d="M480 96V172" marker-end="url(#a)"/><path d="M810 96V172" marker-end="url(#a)"/>
+<path d="M150 342V402" marker-end="url(#a)" marker-start="url(#a)"/><path d="M480 342V402" marker-end="url(#a)" marker-start="url(#a)"/><path d="M810 342V402" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M30 60H14V440H28" stroke="#b23a2c" stroke-dasharray="5 4" marker-end="url(#a)"/></g>
+<g fill="#f8f4f1" stroke="#211b18"><rect x="30" y="20" width="240" height="76" rx="8"/><rect x="360" y="20" width="240" height="76" rx="8"/><rect x="690" y="20" width="240" height="76" rx="8"/></g>
+<g text-anchor="middle"><g font-weight="600" font-size="16"><text x="150" y="52">Web app</text><text x="480" y="52">Scheduler</text><text x="810" y="52">AI assistants</text></g>
+<g fill="#625a55"><text x="150" y="75">React, Vite</text><text x="480" y="75">Morning and evening runs</text><text x="810" y="75">Cursor and other MCP clients</text></g></g>
+<g fill="#625a55"><text x="160" y="140">HTTP, this machine only</text><text x="490" y="140">Direct call</text><text x="820" y="140">MCP</text></g>
+<rect x="30" y="174" width="900" height="168" rx="8" fill="#fbe3dd" stroke="#b23a2c"/>
+<text x="50" y="204" font-weight="600" font-size="17">Agent service (Node.js)</text>
+<g fill="#fefcf9" stroke="#d9a99f"><rect x="50" y="220" width="270" height="50" rx="6"/><rect x="345" y="220" width="270" height="50" rx="6"/><rect x="640" y="220" width="270" height="50" rx="6"/></g>
+<g text-anchor="middle"><text x="185" y="250">Plan, lock and publish the day</text><text x="480" y="250">Email digest and weekly plan</text><text x="775" y="250">Habits, goals and points</text>
+<text x="480" y="312" fill="#625a55">Small interfaces: store, Gmail, calendar, language model, clock. Fakes replace them in tests.</text></g>
+<g fill="#f8f4f1" stroke="#211b18"><rect x="30" y="404" width="240" height="76" rx="8"/><rect x="360" y="404" width="240" height="76" rx="8"/><rect x="690" y="404" width="240" height="76" rx="8"/></g>
+<g text-anchor="middle"><g font-weight="600" font-size="16"><text x="150" y="435">Supabase</text><text x="480" y="435">Google</text><text x="810" y="435">Language model</text></g>
+<g fill="#625a55" font-size="13"><text x="150" y="459">Postgres, sign in</text><text x="480" y="459">Gmail read, Calendar</text><text x="810" y="459">Ranks email, suggests tasks</text></g></g>
+</svg></div>
+<p style="margin-top:14px;color:var(--muted);font-size:15px">Dashed line: the web app reads and writes habits directly, limited to the signed in user by row level security.</p>
+<div class="t" style="margin-top:28px"><ul>
+<li><strong>The AI proposes and I decide.</strong> A language model ranks email and suggests weekly tasks. The day plan itself uses plain rules, so it stays cheap and explainable.</li>
+<li><strong>Access is kept narrow.</strong> Gmail is read only, and Google tokens never reach the browser.</li>
+<li><strong>Stack:</strong> React 18, Vite, Tailwind CSS, Node.js, Supabase, Google APIs, the MCP SDK, Zod and Vitest.</li></ul></div>
+</section>
+
+<section id="how">
+<div class="t"><h2>How I built it with AI</h2>
+<p>I used Cursor and Claude Code to write most of the code. I set the direction, made the product decisions and kept the work in small tickets with a written reason behind each big choice.</p></div>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Tool or skill</th><th>What it left behind</th></tr></thead><tbody>
+<tr><th>Question the idea</th><td>grill me (Matt Pocock's skills)</td><td>A shared glossary and clear product rules</td></tr>
+<tr><th>Plan and split</th><td>to spec, to tickets</td><td>GitHub issues small enough to test alone</td></tr>
+<tr><th>Build</th><td>implement, in Cursor and Claude Code</td><td>Pull requests that explain how to test them</td></tr>
+<tr><th>Design</th><td>Hallmark</td><td><a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/DESIGN.md">One design system</a> the new screens share</td></tr>
+<tr><th>Check</th><td>Vitest</td><td>164 automated tests</td></tr>
+<tr><th>Record why</th><td>Decision records</td><td><a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/tree/main/docs/adr">14 decisions</a>, including the ones I reversed</td></tr>
+<tr><th>Show it</th><td>HyperFrames</td><td>The demo video on this page</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<div class="t"><h2>One feature, start to finish</h2>
+<p>I plan better the night before, but my plan was invisible in Google Calendar and easy to reshuffle in the morning.</p>
+<ol><li><strong>Decision:</strong> tomorrow's plan <a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/docs/adr/0005-day-plan-lock-and-calendar-publish.md">stays a proposal until I lock it</a>. After that, the rules cannot move it.</li>
+<li><strong>Guardrails:</strong> the agent writes only to its own ArohaFlow calendar, and only the tasks I choose.</li>
+<li><strong>A gap I closed:</strong> unlocking a plan now also removes what it had published, so the calendar never shows an old plan.</li>
+<li><strong>Tests:</strong> <a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/agent-service/tests/lockDayPlan.test.js">locking</a> and <a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/agent-service/tests/dayPlanEdit.test.js">unlocking</a> are both covered.</li></ol></div>
+</section>
+
+<section>
+<div class="t"><h2>What went wrong, and what I changed</h2>
+<ul><li><strong>Streaks were demotivating.</strong> My first version had streaks with one free miss a week. Losing one still undid weeks of progress, so I <a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/docs/adr/0010-habits-without-streaks.md">replaced them with a 14 day view</a>.</li>
+<li><strong>Habits lived in two places.</strong> The app and the agent each kept their own copy. I <a href="https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform/blob/main/docs/adr/0011-one-habits-store.md">moved both to one store</a> with access rules per user.</li></ul>
+<h2 style="margin-top:44px">Known limits</h2>
+<ul><li>The agent service runs on my own machine and is not hosted yet.</li>
+<li>The email ranking check has only six made up examples, so it catches breakage but does not prove quality.</li></ul></div>
+</section>
+<footer><h2>Want to see how I work?</h2><p class="t">I am happy to walk through the code or build a small feature live.</p>
+<div class="b"><a href="mailto:akshaye.iyer@outlook.com">Email me</a><a href="https://github.com/akiyer18">GitHub</a><a href="/">Portfolio</a></div></footer>
+</div>
+</body></html>
