@@ -28,18 +28,28 @@ export default function UniversityProjectCard({ project, index = 0 }) {
           </li>
         ))}
       </ul>
-      {project.github && (
-        <div className="mt-5 flex justify-end">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-slate-500 dark:text-zinc-500 hover:text-accent-500 dark:hover:text-accent-400 transition-colors duration-300"
-            aria-label="View on GitHub"
-          >
-            <Github size={18} />
-            <span>GitHub</span>
-          </a>
+      {(project.page || project.github) && (
+        <div className="mt-5 flex justify-end gap-5">
+          {project.page && (
+            <a
+              href={project.page}
+              className="mr-auto text-sm font-semibold text-accent-600 dark:text-accent-400 hover:underline"
+            >
+              Demo and case study
+            </a>
+          )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-slate-500 dark:text-zinc-500 hover:text-accent-500 dark:hover:text-accent-400 transition-colors duration-300"
+              aria-label="View on GitHub"
+            >
+              <Github size={18} />
+              <span>GitHub</span>
+            </a>
+          )}
         </div>
       )}
     </motion.article>

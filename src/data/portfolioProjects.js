@@ -4,6 +4,21 @@
  */
 export const personalProjects = [
   {
+    id: 'arohaflow',
+    title: 'ArohaFlow: A Planner That Survives Bad Days',
+    positioning:
+      'A personal planning app with its own agent service, built with Cursor and Claude Code from idea to demo.',
+    bullets: [
+      'One agent service shared by the web app, a scheduler and AI assistants through MCP.',
+      'Gmail is read only, and the AI proposes while the user decides.',
+      '164 automated tests and 14 written design decisions.',
+    ],
+    github: 'https://github.com/akiyer18/ArohaFlow-TheGrowthPlatform',
+    page: '/arohaflow/',
+    tags: ['agentic'],
+    featured: true,
+  },
+  {
     id: 'vision-studio',
     title: 'Vision Studio: AI Music Coach',
     positioning:
