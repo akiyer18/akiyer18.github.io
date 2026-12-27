@@ -40,7 +40,7 @@ export const careerTimeline = [
     company: 'Deloitte',
     bullets: [
       'Built gRPC based backend microservices in NestJS and Node.js on a product engineering team for a corporate banking platform.',
-      'Optimised SQL schemas and query execution plans, reducing latency by about 20% on critical transactional APIs.',
+      'Optimised SQL schemas and query execution plans to reduce latency on critical transactional APIs.',
       'Deployed the microservices to Kubernetes and used deployment logs to find and resolve production faults.',
     ],
   },
