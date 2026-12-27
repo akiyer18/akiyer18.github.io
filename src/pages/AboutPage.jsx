@@ -11,7 +11,6 @@ export default function AboutPage() {
       skills: [
         'LangGraph',
         'LangChain',
-        'Strands SDK',
         'Tool calling',
         'RAG',
         'LLM evaluation',
@@ -22,7 +21,7 @@ export default function AboutPage() {
       icon: Network,
       title: 'Knowledge Graphs',
       category: 'Structured knowledge',
-      skills: ['Wikidata', 'SPARQL', 'OWL', 'Protégé'],
+      skills: ['SPARQL', 'OWL', 'Protégé'],
     },
     {
       icon: Server,
@@ -36,7 +35,6 @@ export default function AboutPage() {
         'Docker',
         'GitHub Actions',
         'Amazon Bedrock',
-        'AWS CDK',
       ],
     },
     {

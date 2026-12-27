@@ -31,7 +31,7 @@ export default function CareerTimeline() {
         >
           <h2 className="section-title mb-3">Career Progression</h2>
           <p className="section-subtitle">
-            Education and professional experience in AI and software systems.
+            Professional experience in AI and software systems.
           </p>
         </motion.header>
 
@@ -73,11 +73,8 @@ export default function CareerTimeline() {
                       {item.period}
                     </span>
                   )}
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white mt-1">{item.title}</h3>
-                  <p className="text-sm text-slate-600 dark:text-zinc-400 mt-0.5">{item.subtitle}</p>
-                  {item.description && (
-                    <p className="text-sm text-slate-500 dark:text-zinc-500 mt-2">{item.description}</p>
-                  )}
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white mt-1">{item.role}</h3>
+                  <p className="text-sm text-slate-600 dark:text-zinc-400 mt-0.5">{item.company}</p>
                   {item.bullets && item.bullets.length > 0 && (
                     <ul className="mt-4 space-y-2">
                       {item.bullets.map((bullet, i) => (
