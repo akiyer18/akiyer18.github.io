@@ -6,7 +6,7 @@ export const projects = {
       title: 'Vision Studio: AI Music Coach',
       emoji: '🎹',
       description:
-        'Claude agent on Amazon Bedrock that coaches music producers with guardrails grounded in measured audio and MIDI analysis. Proposed and led at the ADE Lab Hackathon (Music Hackspace, Amsterdam, Oct 2026).',
+        "Built with a four person team at the ADE Lab Hackathon in Amsterdam, going from concept to working demo in two days. Developed an AI agent that turns a music producer's creative goals into clear instructions, plus a simple dashboard to show its feedback.",
       features: [
         'Amazon Bedrock Claude agent with Stable Audio prompts',
         'Guardrails tied to measured audio and MIDI analysis',

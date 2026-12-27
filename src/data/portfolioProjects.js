@@ -22,11 +22,10 @@ export const personalProjects = [
     id: 'vision-studio',
     title: 'Vision Studio: AI Music Coach',
     positioning:
-      'Led a team at the ADE Lab Hackathon to build a Claude agent on Amazon Bedrock that coaches music producers with guardrails grounded in measured audio analysis, never model guesses.',
+      'Built with a four person team at the ADE Lab Hackathon in Amsterdam, going from concept to working demo in two days.',
     bullets: [
-      'Proposed the idea and led the team at ADE Lab Hackathon (Music Hackspace, Amsterdam, Oct 2026).',
-      'Claude agent on Amazon Bedrock with Stable Audio prompts and coaching guardrails tied to measured audio and MIDI analysis.',
-      'Personalised coaching via AgentCore long term memory; API holds model keys server side and tracks cost per user.',
+      "Developed an AI agent that turns a music producer's creative goals into clear instructions, plus a simple dashboard to show its feedback.",
+      'Tools: Amazon Bedrock, AgentCore, Claude, Python',
     ],
     github: null,
     tags: ['agentic', 'hackathon'],

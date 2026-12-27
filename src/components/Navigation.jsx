@@ -19,7 +19,7 @@ export default function Navigation() {
   const socialLinks = [
     { href: 'https://github.com/akiyer18', icon: Github, label: 'GitHub' },
     { href: 'https://www.linkedin.com/in/akshaye-iyer/', icon: Linkedin, label: 'LinkedIn' },
-    { href: 'mailto:akshaye.iyer@outlook.com', icon: Mail, label: 'Email' },
+    { href: 'mailto:akshaye.iyer@gmail.com', icon: Mail, label: 'Email' },
   ]
 
   const isActive = (item) => {

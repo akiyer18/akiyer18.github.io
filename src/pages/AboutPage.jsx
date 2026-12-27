@@ -181,7 +181,7 @@ export default function AboutPage() {
               Open to discussing agentic AI systems, knowledge graphs, and production LLM work.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <a href="mailto:akshaye.iyer@outlook.com" className="btn-primary">
+              <a href="mailto:akshaye.iyer@gmail.com" className="btn-primary">
                 Email
               </a>
               <a

@@ -129,7 +129,7 @@ const MoneyMasteryPage = () => {
                 <div>open index.html  # Run completely offline</div>
               </div>
               <p className="text-white/70 text-sm">
-                📬 Questions? Reach out: <span className="text-blue-300">akshaye.iyer@outlook.com</span>
+                📬 Questions? Reach out: <span className="text-blue-300">akshaye.iyer@gmail.com</span>
               </p>
             </div>
           </div>
